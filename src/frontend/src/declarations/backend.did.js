@@ -8,10 +8,42 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
-export const idlService = IDL.Service({});
+export const AccessRequest = IDL.Text;
+export const User = IDL.Text;
+export const SessionToken = IDL.Text;
+
+export const idlService = IDL.Service({
+  'addAccessRequest' : IDL.Func([AccessRequest], [], []),
+  'addApprovedUser' : IDL.Func([User], [], []),
+  'getAccessRequests' : IDL.Func([], [IDL.Vec(AccessRequest)], ['query']),
+  'getApprovedUsers' : IDL.Func([], [IDL.Vec(User)], ['query']),
+  'registerSession' : IDL.Func([IDL.Text, SessionToken], [], []),
+  'removeAccessRequest' : IDL.Func([AccessRequest], [], []),
+  'removeApprovedUser' : IDL.Func([User], [], []),
+  'validateSession' : IDL.Func([IDL.Text, SessionToken], [IDL.Bool], ['query']),
+});
 
 export const idlInitArgs = [];
 
-export const idlFactory = ({ IDL }) => { return IDL.Service({}); };
+export const idlFactory = ({ IDL }) => {
+  const AccessRequest = IDL.Text;
+  const User = IDL.Text;
+  const SessionToken = IDL.Text;
+  
+  return IDL.Service({
+    'addAccessRequest' : IDL.Func([AccessRequest], [], []),
+    'addApprovedUser' : IDL.Func([User], [], []),
+    'getAccessRequests' : IDL.Func([], [IDL.Vec(AccessRequest)], ['query']),
+    'getApprovedUsers' : IDL.Func([], [IDL.Vec(User)], ['query']),
+    'registerSession' : IDL.Func([IDL.Text, SessionToken], [], []),
+    'removeAccessRequest' : IDL.Func([AccessRequest], [], []),
+    'removeApprovedUser' : IDL.Func([User], [], []),
+    'validateSession' : IDL.Func(
+        [IDL.Text, SessionToken],
+        [IDL.Bool],
+        ['query'],
+      ),
+  });
+};
 
 export const init = ({ IDL }) => { return []; };

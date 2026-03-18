@@ -89,10 +89,133 @@ export class ExternalBlob {
         return this;
     }
 }
+export type AccessRequest = string;
+export type User = string;
+export type SessionToken = string;
 export interface backendInterface {
+    addAccessRequest(request: AccessRequest): Promise<void>;
+    addApprovedUser(user: User): Promise<void>;
+    getAccessRequests(): Promise<Array<AccessRequest>>;
+    getApprovedUsers(): Promise<Array<User>>;
+    registerSession(username: string, token: SessionToken): Promise<void>;
+    removeAccessRequest(request: AccessRequest): Promise<void>;
+    removeApprovedUser(user: User): Promise<void>;
+    validateSession(username: string, token: SessionToken): Promise<boolean>;
 }
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
+    async addAccessRequest(arg0: AccessRequest): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.addAccessRequest(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.addAccessRequest(arg0);
+            return result;
+        }
+    }
+    async addApprovedUser(arg0: User): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.addApprovedUser(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.addApprovedUser(arg0);
+            return result;
+        }
+    }
+    async getAccessRequests(): Promise<Array<AccessRequest>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getAccessRequests();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getAccessRequests();
+            return result;
+        }
+    }
+    async getApprovedUsers(): Promise<Array<User>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getApprovedUsers();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getApprovedUsers();
+            return result;
+        }
+    }
+    async registerSession(arg0: string, arg1: SessionToken): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.registerSession(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.registerSession(arg0, arg1);
+            return result;
+        }
+    }
+    async removeAccessRequest(arg0: AccessRequest): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.removeAccessRequest(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.removeAccessRequest(arg0);
+            return result;
+        }
+    }
+    async removeApprovedUser(arg0: User): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.removeApprovedUser(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.removeApprovedUser(arg0);
+            return result;
+        }
+    }
+    async validateSession(arg0: string, arg1: SessionToken): Promise<boolean> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.validateSession(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.validateSession(arg0, arg1);
+            return result;
+        }
+    }
 }
 export interface CreateActorOptions {
     agent?: Agent;

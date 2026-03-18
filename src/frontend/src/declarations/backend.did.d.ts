@@ -10,7 +10,19 @@ import type { ActorMethod } from '@icp-sdk/core/agent';
 import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
-export interface _SERVICE {}
+export type AccessRequest = string;
+export type SessionToken = string;
+export type User = string;
+export interface _SERVICE {
+  'addAccessRequest' : ActorMethod<[AccessRequest], undefined>,
+  'addApprovedUser' : ActorMethod<[User], undefined>,
+  'getAccessRequests' : ActorMethod<[], Array<AccessRequest>>,
+  'getApprovedUsers' : ActorMethod<[], Array<User>>,
+  'registerSession' : ActorMethod<[string, SessionToken], undefined>,
+  'removeAccessRequest' : ActorMethod<[AccessRequest], undefined>,
+  'removeApprovedUser' : ActorMethod<[User], undefined>,
+  'validateSession' : ActorMethod<[string, SessionToken], boolean>,
+}
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];
 export declare const idlFactory: IDL.InterfaceFactory;
